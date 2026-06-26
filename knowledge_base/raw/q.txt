@@ -1,0 +1,34 @@
+Use these 20 evaluation questions:
+Basic retrieval (exact lookup)
+Who are the authors of the paper?
+What problem is the paper trying to solve?
+What does the Transformer architecture replace?
+What are the two main components of the Transformer?
+What dataset was used for English-to-German translation?
+What dataset was used for English-to-French translation?
+What optimizer was used?
+What batch size was used during training?
+What is the dimensionality of embeddings (d_model)?
+How many attention heads were used?
+Intermediate retrieval (requires finding specific sections)
+What is scaled dot-product attention?
+Why do the authors divide by √d_k?
+What is multi-head attention and why is it useful?
+What is positional encoding?
+Why does the model use sinusoidal positional encodings?
+Multi-hop / reasoning
+How does self-attention differ from recurrent layers?
+Why is the Transformer more parallelizable than RNNs?
+What is the computational complexity of self-attention compared to RNNs and CNNs?
+Why does the decoder use masked multi-head attention?
+What were the BLEU scores achieved on WMT 2014 tasks?
+Why this is a strong test
+It checks:
+Exact fact retrieval (Q1–10)
+Conceptual retrieval (Q11–15)
+Cross-chunk reasoning (Q16–20)
+A good RAG system should get:
+18–20 correct = strong
+14–17 correct = decent
+<14 = likely chunking/retrieval issues
+If you want a harder single-PDF test after this, move to an annual report like Tesla, Inc.’s 10-K.

@@ -1,0 +1,19 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Configuration and Secrets
+.env
+
+# Vector Database Cache
+vector_db/
+
+# IDE files
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
