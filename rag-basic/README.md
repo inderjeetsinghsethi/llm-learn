@@ -15,7 +15,7 @@ It reads the "Attention Is All You Need" paper from the `knowledge_base/raw/` di
 
 1. **Clone & Navigate** to the RAG project directory:
    ```bash
-   cd langchain-learning/rag
+   cd langchain-learning/rag-basic
    ```
 
 2. **Create a Virtual Environment**:

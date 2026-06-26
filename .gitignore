@@ -21,3 +21,10 @@ ENV/
 *.pyc
 *.pyo
 *.pyd
+
+# .NET / C# Build Directories
+**/bin/
+**/obj/
+
+# OS files
+**/.DS_Store
