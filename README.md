@@ -61,9 +61,11 @@ To run the setup and choose which script to execute:
 ./commands.sh
 ```
 
+
 ---
 
 ## Contributing Policy
 
 - **Branching:** To make any changes, please create your own branch first, apply your changes, and submit a Pull Request.
 - **Main Branch Protection:** The `main` branch is protected. Direct commits to `main` are restricted and can only be merged by the owner.
+- **Branch Protection Test:** Staged (testing direct push authorization).
