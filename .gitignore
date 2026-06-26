@@ -1,19 +1,23 @@
-# Virtual Environment
+# Virtual Environments
 .venv/
 venv/
 ENV/
+**/venv/
+**/ENV/
+**/.venv/
 
 # Configuration and Secrets
-.env
+**/.env
 
 # Vector Database Cache
-vector_db/
+**/vector_db/
 
 # IDE files
 .vscode/
+**/.vscode/
 
 # Python cache
-__pycache__/
+**/__pycache__/
 *.pyc
 *.pyo
 *.pyd
