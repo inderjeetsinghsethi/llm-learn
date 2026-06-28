@@ -15,7 +15,7 @@ from core.prompts import SYSTEM_PROMPT
 # --------------------------------------------------
 
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.0-flash"
+    model="gemini-3.5-flash"
 )
 
 llm_with_tools = llm.bind_tools(TOOLS)
@@ -33,9 +33,31 @@ def chatbot(state: AgentState):
 
     messages = state["messages"]
 
-    response = llm_with_tools.invoke(
-        [SystemMessage(content=SYSTEM_PROMPT)] + messages
-    )
+    llm_input = [SystemMessage(content=SYSTEM_PROMPT)] + messages
+
+    # Print what we are sending to the LLM
+    print("\n=== Sending to LLM ===")
+    for idx, msg in enumerate(llm_input):
+        print(f"Message {idx} ({type(msg).__name__}):")
+        # Truncate system prompt content for cleaner terminal output
+        if idx == 0 and len(msg.content) > 100:
+            print(f"  Content: {repr(msg.content[:100])}... [truncated system prompt]")
+        else:
+            print(f"  Content: {repr(msg.content)}")
+        if hasattr(msg, "tool_calls") and msg.tool_calls:
+            print(f"  Tool Calls: {msg.tool_calls}")
+        if hasattr(msg, "tool_call_id") and msg.tool_call_id:
+            print(f"  Tool Call ID: {msg.tool_call_id}")
+    print("======================\n")
+
+    response = llm_with_tools.invoke(llm_input)
+
+    # Print the raw LLM response for debugging
+    print("\n--- LLM Response ---")
+    print(f"Content: {repr(response.content)}")
+    if hasattr(response, "tool_calls") and response.tool_calls:
+        print(f"Tool Calls: {response.tool_calls}")
+    print("--------------------\n")
 
     return {
         "messages": [response]
