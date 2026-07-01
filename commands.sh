@@ -31,7 +31,7 @@ source .venv/bin/activate
 # Command: pip install --upgrade pip && pip install -r rag-basic/requirements.txt
 echo "Installing dependencies from rag-basic/requirements.txt..."
 pip install --upgrade pip
-pip install -r rag-basic/requirements.txt
+pip install -r requirements.txt
 
 # 4. Copy environment variables file if it doesn't exist
 if [ ! -f "rag-basic/.env" ] && [ -f "rag-basic/.env.example" ]; then
